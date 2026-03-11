@@ -1,0 +1,190 @@
+:root {
+  --bg: #0b1220;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.62);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(122, 162, 247, 0.35);
+  --primary: #7aa2f7;
+  --danger: #ff4d4f;
+}
+
+.light {
+  --bg: #f7f9ff;
+  --card: rgba(0, 0, 0, 0.03);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --text: rgba(0, 0, 0, 0.88);
+  --muted: rgba(0, 0, 0, 0.55);
+  --input: rgba(0, 0, 0, 0.05);
+  --ring: rgba(106, 90, 205, 0.18);
+  --primary: #6a5acd;
+  --danger: #ff4d4f;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(900px 500px at 20% 10%, rgba(122, 162, 247, 0.25), transparent 60%),
+    radial-gradient(700px 400px at 90% 20%, rgba(255, 77, 79, 0.18), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  transition: background 260ms ease, color 260ms ease;
+}
+
+/* Layout */
+.page {
+  max-width: 860px;
+  margin: 36px auto;
+  padding: 24px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.2px;
+}
+.brand p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+  margin-bottom: 14px;
+  transform: translateY(0);
+  transition: transform 180ms ease, border-color 260ms ease, background 260ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Form */
+.row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--input);
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+  transition: box-shadow 200ms ease, border-color 200ms ease, background 260ms ease;
+}
+
+.textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 650;
+  background: transparent;
+  color: var(--text);
+  transition: transform 140ms ease, background 260ms ease, border-color 260ms ease, opacity 180ms ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btnPrimary {
+  border-color: rgba(122, 162, 247, 0.45);
+  background: rgba(122, 162, 247, 0.14);
+}
+
+.btnPrimary:hover {
+  opacity: 0.92;
+}
+
+.btnDanger {
+  border-color: rgba(255, 77, 79, 0.4);
+  background: rgba(255, 77, 79, 0.12);
+}
+
+.btnDanger:hover {
+  opacity: 0.92;
+}
+
+.btnToggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+/* Notes */
+.noteTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noteTitle {
+  margin: 0;
+  font-size: 16px;
+}
+
+.noteContent {
+  margin-top: 10px;
+  color: var(--text);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.meta {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Small animation for new notes */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popIn {
+  animation: popIn 220ms ease-out;
+}
